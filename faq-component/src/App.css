@@ -1,0 +1,166 @@
+/*
+  Import a clean, modern font from Google Fonts.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f4f8; 
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FAQ Container */
+.faq-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Main FAQ Body */
+.faq-body {
+  /* background: #6c4949; */
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e6ed;
+  max-height: 500px;
+  /* Key change: Remove overflow from the main body and use a flex column layout */
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease-in-out;
+}
+
+
+.faq-body h1 {
+   position: sticky;
+  top: 0;
+  /* background: aquamarine; */
+  z-index: 10;
+  padding: 20px;
+  border-bottom: 1px solid #e0e6ed;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  margin-bottom: 0px;
+}
+
+/* Question container - This is the new scrollable area */
+.question-box {
+ 
+
+  /* Make this container scrollable */
+  overflow-y: scroll;
+  padding: 20px 40px 20px 40px; 
+}
+
+/* Question container - styling for a single question */
+.question-div {
+  border-bottom: 1px solid #e0e6ed;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  /* border: 1px solid rgb(194, 193, 193); */
+  
+}
+
+.question-div:hover {
+  background-color: #f9fbfc;
+}
+
+/* Question row (text + arrow) */
+.question-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+}
+
+/* Arrow button */
+.triangle-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #487cbc;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Default arrow: right */
+.triangle-button svg{
+  transform : rotate(0deg);
+  transition : transform 0.3s ease;
+  transform-origin: center center;
+}
+
+/* Active state: arrow down */
+.question-div.active .triangle-button svg {
+  transform: rotate(90deg);
+}
+
+/* Question heading */
+.question-text h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #444;
+  margin: 0;
+  flex: 1;
+}
+
+/* Answer section */
+.answer-div {
+  max-height: 0;
+  overflow: hidden;
+  padding-left: 35px;
+  transition: max-height 0.3s ease-out , padding 0.3s ease;
+}
+
+.answer-div.visible {
+  max-height: 200px; 
+  overflow: scroll;
+  padding: 10px 0 20px 35px;
+}
+
+.answer-div p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.pagination-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #487cbc;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagination-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
